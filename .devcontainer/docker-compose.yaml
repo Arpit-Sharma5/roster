@@ -1,0 +1,53 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    ports:
+      - '8000:8000'
+    environment:
+      MONGO_URL: mongodb://admin:admin@mongo:27017/?authSource=admin
+      MONGO_DATABASE: roster
+      REDIS_URL: redis://valkey:6379/0
+      OLLAMA_HOST: http://ollama:11434
+      VISION_MODEL: qwen2.5vl
+      TEXT_MODEL: mistral
+      JOB_TIMEOUT_SECONDS: 600
+      OLLAMA_TIMEOUT_SECONDS: 300
+      UPLOAD_ROOT: /mnt/uploads
+      CORS_ORIGINS: http://localhost:5173
+    volumes:
+      - ../..:/workspaces:cached
+      - uploads_data:/mnt/uploads
+    command: sleep infinity
+
+  mongo:
+    image: mongo
+    restart: always
+    ports:
+      - '27017:27017'
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin
+    volumes:
+      - mongodb_data:/data/db/
+
+  valkey:
+    image: valkey/valkey:latest
+    ports:
+      - 6379:6379
+    volumes:
+      - valkey_data:/data
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - 11434:11434
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  mongodb_data:
+  valkey_data:
+  ollama_data:
+  uploads_data:

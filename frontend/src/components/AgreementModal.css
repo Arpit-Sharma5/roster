@@ -1,0 +1,135 @@
+.agreement-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.2s var(--ease);
+  padding: 20px;
+}
+
+.agreement-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 36px;
+  max-width: 500px;
+  width: 100%;
+  animation: fadeInUp 0.3s var(--ease);
+  position: relative;
+}
+
+.agreement-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  color: var(--text-secondary);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.agreement-header {
+  margin-bottom: 28px;
+}
+
+.agreement-title {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.agreement-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.agreement-clauses {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.agreement-clause {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease);
+  user-select: none;
+}
+
+.agreement-clause.checked {
+  border-color: var(--accent-muted);
+  background: var(--accent-subtle);
+}
+
+.clause-checkbox {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border-radius: 5px;
+  border: 1.5px solid var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s var(--ease);
+  margin-top: 1px;
+}
+
+.agreement-clause.checked .clause-checkbox {
+  background: var(--accent-muted);
+  border-color: var(--accent-muted);
+}
+
+.clause-checkmark {
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.agreement-clause.checked .clause-checkmark {
+  opacity: 1;
+}
+
+.clause-text {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.agreement-clause.checked .clause-text {
+  color: var(--text-primary);
+}
+
+.agreement-cta {
+  width: 100%;
+  padding: 13px 24px;
+  background: var(--accent-muted);
+  color: white;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  transition: background 0.2s var(--ease);
+}
+
+.agreement-cta:disabled {
+  background: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.agreement-cta:active:not(:disabled) {
+  transform: scale(0.98);
+}
